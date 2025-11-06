@@ -1,0 +1,73 @@
+### 1. POST: Crear Cliente (PRERREQUISITO: Obtener ID 1)
+# Cliente requerido para crear una solicitud.
+POST http://localhost:8080/api/clientes
+Content-Type: application/json
+
+{
+    "nombre": "Rodolfo Gonzales",
+    "email": "r.gonzales@empresa.com"
+}
+
+### 2. POST: Crear Técnico (PRERREQUISITO: Obtener ID 1)
+# Técnico para la prueba de asignación.
+POST http://localhost:8080/api/tecnicos
+Content-Type: application/json
+
+{
+    "nombre": "Jose Gonzales",
+    "especialidad": "Hardware"
+}
+
+
+### 3. 🟢 POST: Registrar Solicitud (Creación Exitosa - ID 1)
+# Se crea la solicitud con ID 1, estado "Pendiente", usando cliente ID 1.
+POST http://localhost:8080/api/solicitudes
+Content-Type: application/json
+
+{
+    "titulo": "Fallo de PC",
+    "descripcion": "La PC no a imagen",
+    "prioridad": 3,
+    "cliente": { "id": 1 } 
+
+}
+
+### 4. 🟢 GET: Consultar Solicitudes Pendientes (Nueva Lógica)
+# Debe devolver la Solicitud creada en el paso 3.
+GET http://localhost:8080/api/solicitudes/pendientes
+
+### 5. 🟢 PUT: Actualizar Solicitud (Asignación y Edición - ID 3)
+# Prueba de edición, asignando Técnico ID 1 y cambiando el estado a "En Progreso".
+PUT http://localhost:8080/api/solicitudes/1
+Content-Type: application/json
+
+{
+    "id": 1,
+    "titulo": "Fallo de PC",
+    "descripcion": "Fallo en la tarjeta de video.",
+    "cliente": { "id": 1 },
+    "tecnico": { "id": 1 },
+    "estado": "En Progreso",
+    "prioridad": 3
+}
+
+### 6. 🟢 DELETE: Eliminar Solicitud (ID 1)
+# Debe retornar 204 No Content.
+DELETE http://localhost:8080/api/solicitudes/1
+
+
+### 7. 🔴 POST: Error 400 Bad Request (Validación)
+# Título muy corto y prioridad nula. Prueba el @Valid.
+POST http://localhost:8080/api/solicitudes
+Content-Type: application/json
+
+{
+    "titulo": "T",
+    "descripcion": "Fallo en la placa madre",
+    "cliente": { "id": 1 },
+    "prioridad": null
+}
+
+### 8. 🔴 GET: Error 404 Not Found (Recurso Inexistente)
+# Prueba la SolicitudNotFoundException.
+GET http://localhost:8080/api/solicitudes/999

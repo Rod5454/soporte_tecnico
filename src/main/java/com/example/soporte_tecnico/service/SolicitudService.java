@@ -12,6 +12,7 @@ public interface SolicitudService {
     Solicitud guardar(Solicitud solicitud);
     
     List<Solicitud> buscarTodas();
+    List<Solicitud> buscarPendientes();
     
     Optional<Solicitud> buscarPorId(Long id);
     

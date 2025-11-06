@@ -14,6 +14,7 @@ import java.util.List;
 @RequestMapping("/api/solicitudes") 
 public class SolicitudController {
 
+
     private final SolicitudService solicitudService;
 
     public SolicitudController(SolicitudService solicitudService) {
@@ -24,6 +25,13 @@ public class SolicitudController {
     public ResponseEntity<Solicitud> guardarSolicitud(@Valid @RequestBody Solicitud solicitud) {
         Solicitud nuevaSolicitud = solicitudService.guardar(solicitud);
         return new ResponseEntity<>(nuevaSolicitud, HttpStatus.CREATED);
+    }
+    
+
+    @GetMapping("/pendientes")
+    public ResponseEntity<List<Solicitud>> getSolicitudesPendientes() {
+        List<Solicitud> pendientes = solicitudService.buscarPendientes();
+        return new ResponseEntity<>(pendientes, HttpStatus.OK);
     }
 
     @GetMapping
@@ -44,6 +52,7 @@ public class SolicitudController {
         Solicitud solicitudEditada = solicitudService.actualizar(id, solicitudActualizada);
         return new ResponseEntity<>(solicitudEditada, HttpStatus.OK);
     }
+    
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminarSolicitud(@PathVariable Long id) {
